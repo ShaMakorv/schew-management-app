@@ -1,0 +1,114 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer utilities {
+    .animate-delay-100 { animation-delay: 100ms; }
+    .animate-delay-200 { animation-delay: 200ms; }
+    .animate-delay-300 { animation-delay: 300ms; }
+    .animate-delay-400 { animation-delay: 400ms; }
+    .animate-delay-500 { animation-delay: 500ms; }
+    
+    .stagger-1 { animation-delay: 50ms; }
+    .stagger-2 { animation-delay: 100ms; }
+    .stagger-3 { animation-delay: 150ms; }
+    .stagger-4 { animation-delay: 200ms; }
+    .stagger-5 { animation-delay: 250ms; }
+    .stagger-6 { animation-delay: 300ms; }
+    .stagger-7 { animation-delay: 350ms; }
+    .stagger-8 { animation-delay: 400ms; }
+    
+    .hover-lift {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hover-lift:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .hover-glow {
+        transition: box-shadow 0.2s ease;
+    }
+    .hover-glow:hover {
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.15);
+    }
+    
+    .btn-press {
+        transition: transform 0.1s ease;
+    }
+    .btn-press:active {
+        transform: scale(0.98);
+    }
+    
+    .card-shimmer {
+        background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+    }
+    
+    .gradient-border {
+        position: relative;
+        background: linear-gradient(white, white) padding-box,
+                    linear-gradient(135deg, #3b82f6, #8b5cf6) border-box;
+        border: 1px solid transparent;
+    }
+    
+    .text-gradient {
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@layer components {
+    .sidebar-link {
+        @apply flex items-center px-4 py-3 text-sm rounded-lg transition-all duration-200;
+    }
+    .sidebar-link:hover {
+        @apply bg-slate-800 translate-x-1;
+    }
+    .sidebar-link.active {
+        @apply bg-blue-600 text-white;
+    }
+    
+    .stat-card {
+        @apply bg-white rounded-xl shadow-sm border border-gray-100 p-6 transition-all duration-300 hover:shadow-md hover:-translate-y-1;
+    }
+    
+    .table-row-hover {
+        @apply transition-colors duration-150;
+    }
+    .table-row-hover:hover {
+        @apply bg-blue-50/50;
+    }
+    
+    .input-focus {
+        @apply focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all duration-200;
+    }
+    
+    .btn-primary {
+        @apply bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all duration-200 hover:shadow-lg hover:shadow-blue-500/25 active:scale-95;
+    }
+    
+    .btn-secondary {
+        @apply bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-all duration-200 active:scale-95;
+    }
+    
+    .badge {
+        @apply px-2 py-1 text-xs font-semibold rounded-full transition-colors duration-200;
+    }
+}
